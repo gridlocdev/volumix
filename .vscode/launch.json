@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:volumix}",
+            "name": "Debug Volumix",
+            "target": "Volumix",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Volumix"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:volumix}",
+            "name": "Release Volumix",
+            "target": "Volumix",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Volumix"
+        }
+    ]
+}
