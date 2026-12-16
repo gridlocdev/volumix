@@ -24,7 +24,7 @@ final class Mixer {
     @ObservationIgnored private let systemListeners = PropertyListeners()
     @ObservationIgnored private let deviceListeners = PropertyListeners()
     @ObservationIgnored private let processListeners = PropertyListeners()
-    @ObservationIgnored private var listenedProcesses: [AudioObjectID] = []
+    @ObservationIgnored private var listenedProcesses: Set<AudioObjectID> = []
     @ObservationIgnored private var refreshQueued = false
     @ObservationIgnored private var permissionRequested = false
     @ObservationIgnored private var permissionGranted = false
@@ -118,14 +118,14 @@ final class Mixer {
         reconcileTaps()
     }
 
-    /// Re-listens for "started/stopped playing" on the current set of processes.
+    /// Listens for "started/stopped playing" on the current set of processes.
     private func watchProcesses(_ objectIDs: [AudioObjectID]) {
-        guard objectIDs != listenedProcesses else { return }
-        processListeners.removeAll()
-        for id in objectIDs {
+        let current = Set(objectIDs)
+        for id in listenedProcesses.subtracting(current) { processListeners.remove(from: id) }
+        for id in current.subtracting(listenedProcesses) {
             processListeners.add(id, kAudioProcessPropertyIsRunningOutput) { [weak self] in self?.queueRefresh() }
         }
-        listenedProcesses = objectIDs
+        listenedProcesses = current
     }
 
     /// Sample-rate and stream changes on the output device invalidate every tap's aggregate device.

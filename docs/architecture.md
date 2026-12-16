@@ -6,11 +6,12 @@
   - `AppVolume.swift`: one app's slider and mute state, the squared volume curve, and the saved settings.
   - `AppGrouping.swift`: groups audio processes under the app that owns them.
   - `GainRenderer.swift`: the real-time copy from tap to output with a gain ramp.
+  - `PropertyListeners.swift`: adds and removes Core Audio property listeners.
 - `Sources/Volumix`: the app.
   - `VolumixApp.swift`: entry point, the menu bar item, and `--list`.
   - `Mixer.swift`: the observable model. Watches Core Audio, keeps one `AppTap` per turned-down app.
   - `AppTap.swift`: one app's tap, aggregate device and I/O callback.
-  - `CoreAudioObjects.swift`: typed property readers, the output device, and listener bookkeeping.
+  - `CoreAudioObjects.swift`: typed property readers and the output device.
   - `SystemLookups.swift`: finding the app that owns a process, and the audio capture permission.
   - `MenuView.swift`: the menu's SwiftUI view.
 
@@ -48,6 +49,8 @@ Processes whose owner has the `.prohibited` activation policy (background daemon
 
 - the process list, and each process's "is running output" flag → refresh the list and start or stop I/O;
 - the default output device, and its sample rate and stream layout → tear down every tap and rebuild on the current device.
+
+Listeners go through `PropertyListeners`, which uses Core Audio's function-pointer API. Don't switch it to the block API: Swift makes a new block for each call, so removing a listener silently does nothing and the old ones pile up, leaking memory and still firing.
 
 Bursts of notifications are coalesced into one refresh. Each tap remembers the process IDs and device UID it was built for (`TapKey`); if either changes, it's rebuilt.
 

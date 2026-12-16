@@ -22,7 +22,7 @@ just clean          # delete .build and build
 
 Recipes call `xcrun swift`, Xcode's toolchain. A toolchain installed with swiftly can fail against the current macOS SDK, so don't use bare `swift`.
 
-**Running the app changes how your other apps sound** once you move a slider, and the first tap shows a permission prompt. Unit tests and `just list` touch nothing.
+**Running the app changes how your other apps sound** once you move a slider, and the first tap shows a permission prompt. Unit tests and `just list` don't change any sound; the listener test briefly creates an empty audio device that only the test process can see.
 
 ## Checking your work
 
@@ -30,7 +30,7 @@ Run both after every change:
 
 ```bash
 just build   # compile with strict Swift 6 concurrency checks
-just test    # volume curve, app grouping and the gain renderer
+just test    # volume curve, app grouping, gain renderer and listeners
 ```
 
 Changes to the volume curve, app grouping or `GainRenderer` belong in `VolumixCore` with a test in `Tests/VolumixCoreTests`. `just list` is the quickest way to check grouping against the apps running on your Mac.

@@ -1,5 +1,6 @@
 import CoreAudio
 import Foundation
+import VolumixCore
 
 struct CoreAudioError: LocalizedError {
     let action: String
@@ -17,13 +18,6 @@ private func fourCC(_ status: OSStatus) -> String {
     let bytes = withUnsafeBytes(of: UInt32(bitPattern: status).bigEndian) { Array($0) }
     if bytes.allSatisfy({ (0x20...0x7E).contains($0) }) { return "'\(String(decoding: bytes, as: UTF8.self))'" }
     return String(status)
-}
-
-func propertyAddress(
-    _ selector: AudioObjectPropertySelector,
-    scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal
-) -> AudioObjectPropertyAddress {
-    AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
 }
 
 /// Thin typed readers over AudioObjectGetPropertyData.
@@ -99,31 +93,5 @@ struct OutputDevice: Equatable {
         else { return nil }
         let name = AudioObjects.string(id, kAudioObjectPropertyName) ?? "Output"
         return OutputDevice(id: id, uid: uid, name: name)
-    }
-}
-
-/// Owns property listeners and removes them all at once. Callbacks arrive on the main queue.
-@MainActor
-final class PropertyListeners {
-    private struct Entry {
-        let object: AudioObjectID
-        var address: AudioObjectPropertyAddress
-        let block: AudioObjectPropertyListenerBlock
-    }
-
-    private var entries: [Entry] = []
-
-    func add(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, _ handler: @escaping @MainActor () -> Void) {
-        var address = propertyAddress(selector)
-        let block: AudioObjectPropertyListenerBlock = { _, _ in MainActor.assumeIsolated { handler() } }
-        guard AudioObjectAddPropertyListenerBlock(object, &address, .main, block) == noErr else { return }
-        entries.append(Entry(object: object, address: address, block: block))
-    }
-
-    func removeAll() {
-        for var entry in entries {
-            AudioObjectRemovePropertyListenerBlock(entry.object, &entry.address, .main, entry.block)
-        }
-        entries.removeAll()
     }
 }
