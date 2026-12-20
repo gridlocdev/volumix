@@ -21,7 +21,7 @@ Click the menu bar icon to see every app that's using audio, then drag one app's
 
 ## The permission prompt
 
-The first time you turn an app below 100%, macOS asks to allow **System Audio Recording** for Volumix. Volumix needs it to take an app's sound, change its volume and play it back out. It doesn't record or save anything and has no network code.
+The first time you turn an app below or above 100%, macOS asks to allow **System Audio Recording** for Volumix. Volumix needs it to take an app's sound, change its volume and play it back out. It doesn't record or save anything and has no network code.
 
 If you deny it, Volumix leaves every app alone and shows a button to open **System Settings → Privacy & Security → Screen & System Audio Recording**, where you can allow it later.
 
