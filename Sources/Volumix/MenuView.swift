@@ -128,9 +128,16 @@ private struct AppRow: View {
 
                     Slider(
                         value: Binding(get: { volume.isMuted ? 0 : volume.level }, set: { mixer.setLevel($0, for: app) }),
-                        in: 0...1
+                        in: AppVolume.range
                     )
                     .controlSize(.small)
+                    // The notch at 100%: the track and knob draw over it, so it shows as a tick
+                    // above and below the track.
+                    .background {
+                        Capsule()
+                            .fill(.tertiary)
+                            .frame(width: 2, height: 14)
+                    }
                 }
             }
         }

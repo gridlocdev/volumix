@@ -12,11 +12,11 @@ If nothing has opened audio yet, the menu says **No apps are using audio right n
 
 ## Volume and mute
 
-Drag an app's slider to set its volume. The number on the right is the slider position, from 0% to 100%. The slider is squared, so 50% plays the sound at a quarter of its strength (about 12 dB quieter), which sounds roughly half as loud. That gives you fine control over the quiet end.
+Drag an app's slider to set its volume. The number on the right is the slider position, from 0% to 200%. The notch in the middle is 100%, where the app plays untouched, and a slider dragged close to it snaps onto it. Above 100% Volumix boosts the app. The slider is squared, so it is even in decibels around the notch: 50% plays the sound at a quarter of its strength (about 12 dB quieter, which sounds roughly half as loud) and 200% at four times its strength (about 12 dB louder). Loud sounds boosted past full scale clip and distort.
 
 Click the speaker next to the slider to mute the app; the number changes to **Muted**. Click it again, or drag the slider up, to unmute.
 
-An app at 100% and not muted is left completely alone: Volumix doesn't touch its sound at all. Volumix only steps in once you turn an app down, and while that app is quiet it costs nothing.
+An app at 100% and not muted is left completely alone: Volumix doesn't touch its sound at all. Volumix only steps in once you turn an app down or up, and while that app is quiet it costs nothing.
 
 ## Saved volumes
 

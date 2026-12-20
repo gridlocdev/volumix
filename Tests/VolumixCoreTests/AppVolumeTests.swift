@@ -27,7 +27,7 @@ import Testing
 }
 
 @Test func levelIsClamped() {
-    #expect(AppVolume(level: 3).level == 1)
+    #expect(AppVolume(level: 3).level == 2)
     #expect(AppVolume(level: -1).level == 0)
 }
 
@@ -38,4 +38,19 @@ import Testing
     s["com.example.a"] = AppVolume()
     #expect(s.apps.isEmpty)
     #expect(s["com.example.missing"] == AppVolume())
+}
+
+@Test func levelAboveFullBoosts() {
+    let v = AppVolume(level: 2)
+    #expect(!v.isDefault)
+    #expect(v.gain == 4)
+    #expect(AppVolume(level: 1.001).isDefault)
+}
+
+@Test func dragNearTheNotchSnapsToFull() {
+    #expect(AppVolume.snapped(0.97) == 1)
+    #expect(AppVolume.snapped(1.03) == 1)
+    #expect(AppVolume.snapped(0.9) == 0.9)
+    #expect(AppVolume.snapped(1.5) == 1.5)
+    #expect(AppVolume.snapped(5) == 2)
 }

@@ -64,7 +64,7 @@ final class Mixer {
 
     func setLevel(_ level: Double, for app: AudioApp) {
         var volume = settings[app.id]
-        volume.level = min(max(level, 0), 1)
+        volume.level = AppVolume.snapped(level)
         if volume.level > 0 { volume.isMuted = false }
         settings[app.id] = volume
         reconcileTaps()
