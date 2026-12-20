@@ -83,8 +83,10 @@ final class AppTap {
         // followed by the tap's one stereo stream. Skip the device inputs.
         let firstTapBuffer = max(AudioObjects.inputStreamCount(of: aggregateID) - 1, 0)
         let gain = gain
+        // @Sendable keeps the block off the main actor: CoreAudio calls it on its I/O thread, and a
+        // main-actor block there traps at Swift 6's runtime isolation check.
         try check(
-            AudioDeviceCreateIOProcIDWithBlock(&procID, aggregateID, nil) { _, input, _, output, _ in
+            AudioDeviceCreateIOProcIDWithBlock(&procID, aggregateID, nil) { @Sendable _, input, _, output, _ in
                 gain.render(
                     input: UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: input)),
                     firstTapBuffer: firstTapBuffer,
